@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payflow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payflow
+  template:
+    metadata:
+      labels:
+        app: payflow
+    spec:
+      containers:
+        - name: payflow
+          image: payflow-ai:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: payflow-config
+            - secretRef:
+                name: payflow-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payflow
+spec:
+  selector:
+    app: payflow
+  ports:
+    - port: 8080

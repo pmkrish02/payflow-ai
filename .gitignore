@@ -13,3 +13,4 @@ payflow-ai
 
 # OS
 .DS_Store
+k8s/secret.yaml
